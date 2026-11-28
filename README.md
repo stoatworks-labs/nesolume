@@ -236,16 +236,16 @@ and they come from the offline harness in this repo.
 
 ## Download
 
-**[v1.1.1](https://github.com/stoatworks-labs/nesolume/releases/tag/v1.1.1)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v1.1.2](https://github.com/stoatworks-labs/nesolume/releases/tag/v1.1.2)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`nesolume-1.1.1-macos-universal.dmg`](https://github.com/stoatworks-labs/nesolume/releases/download/v1.1.1/nesolume-1.1.1-macos-universal.dmg) | 261 KB |
-| Universal (Apple Silicon + Intel) · .zip archive | [`nesolume-macos-universal.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-macos-universal.zip) | 216 KB |
-| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`nesolume-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-ofx-macos-universal.zip) | 244 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`nesolume-1.1.2-macos-universal.dmg`](https://github.com/stoatworks-labs/nesolume/releases/download/v1.1.2/nesolume-1.1.2-macos-universal.dmg) | 306 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`nesolume-macos-universal.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-macos-universal.zip) | 256 KB |
+| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`nesolume-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-ofx-macos-universal.zip) | 236 KB |
 
 </details>
 
@@ -254,9 +254,9 @@ and they come from the offline harness in this repo.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`nesolume-1.1.1-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/nesolume/releases/download/v1.1.1/nesolume-1.1.1-windows-x86_64-setup.exe) | 238 KB |
-| x64 · .zip archive | [`nesolume-windows-x86_64.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-windows-x86_64.zip) | 129 KB |
-| x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`nesolume-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-ofx-windows-x86_64.zip) | 71 KB |
+| x64 · .exe installer | [`nesolume-1.1.2-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/nesolume/releases/download/v1.1.2/nesolume-1.1.2-windows-x86_64-setup.exe) | 283 KB |
+| x64 · .zip archive | [`nesolume-windows-x86_64.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-windows-x86_64.zip) | 157 KB |
+| x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`nesolume-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/nesolume/releases/latest/download/nesolume-ofx-windows-x86_64.zip) | 70 KB |
 
 </details>
 
