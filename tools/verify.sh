@@ -10,7 +10,9 @@
 # the Amiga's --ham-edge, --ham-optimal, --ehb, --palette, --lace) at two
 # rasters on the GPU and at CI's 320x180 on Apple's software renderer; the
 # negative controls; --compat against the previous release; verify.py's palette
-# legality; the sweep; the browser demo's shader copies and its Amiga port
+# legality; the sweep; the glitches and the wave at Resolume's clock
+# (late_clock.py) and its negative; the Arena presets against the factory table
+# and the preset kit; the browser demo's shader copies and its Amiga port
 # (demo/tools/); and the pipe mode's broken-pipe exit.
 #
 # The general lesson the file exists for: a check that only ever runs in CI,
@@ -163,10 +165,12 @@ then :; else failures=$(( failures + 1 )); fi
 
 #---------------------------------------------------------------------------
 # The MSVC traps a Mac build cannot see: no M_PI without _USE_MATH_DEFINES,
-# far/near are windef.h macros, no __builtin_*.
+# far/near are windef.h macros, no __builtin_*. ArenaPresets.* is left out: it
+# is vendored from the preset kit, which MSVC already builds in every Stoatworks
+# plugin's Windows release, and its block comments say "far".
 #---------------------------------------------------------------------------
 step "C++: nothing MSVC will refuse"
-if grep -nE '\bM_PI\b|__builtin_|__attribute__|\bfar\b|\bnear\b' source/*.cpp source/*.h 2>/dev/null \
+if grep -nE '\bM_PI\b|__builtin_|__attribute__|\bfar\b|\bnear\b' $(ls source/*.cpp source/*.h | grep -v '/ArenaPresets\.') 2>/dev/null \
 	| grep -v '^\s*//' | grep -vE ':[0-9]+:\s*(//|\*)'; then
 	printf '   found (above)\n'
 	failures=$(( failures + 1 ))
@@ -235,6 +239,24 @@ run verify.py python3 tools/verify.py
 
 step "sweep: every control moves pixels"
 run sweep python3 tools/sweep.py --jobs 4
+
+step "late clock: the glitches and the wave at Resolume's clock, and at ten days"
+# Resolume's clock is big (Arena 7.29 on macOS sent 88,113 s a minute after
+# launch) and 1.1.1 handed it to the shaders' sin() hashes raw: any Garbage
+# gave a black frame there. Everything above runs from a clock at zero.
+run late env NETEST="$NETEST" python3 tools/late_clock.py
+run "late negative" env NETEST="$NETEST" python3 tools/late_clock.py --negative
+
+step "Arena presets match the factory table and their XML"
+run "arena table" python3 tools/arena_presets_table.py --check
+# The XML is built by the Stoatworks preset kit, which lives in the backend repo
+# and not here. A machine without it skips this half rather than failing.
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [ -f "$KIT" ]; then
+	run "arena xml" python3 "$KIT" build . --check
+else
+	echo "   (no preset kit at $KIT; set ARENA_PRESETS_KIT to check the XML)"
+fi
 
 #---------------------------------------------------------------------------
 # The browser demo: its shaders are the plugin's, character for character, and

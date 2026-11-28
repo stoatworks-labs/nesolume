@@ -484,6 +484,11 @@ void usage()
 		"  --width N         output width (default 1280)\n"
 		"  --height N        output height (default 720)\n"
 		"  --frames N        frames to run before capturing (default 5)\n"
+		"  --time T          host seconds the first of them is at (default 0); Resolume's\n"
+		"                    clock is not small: Arena 7.29 on macOS sent 88,113 s\n"
+		"                    a minute after it launched\n"
+		"  --unwrapped-clock negative control: hand the shaders the raw glitch key\n"
+		"                    and time, as 1.1.1 did (tools/late_clock.py must fail)\n"
 		"  --set \"Name=V\"    set a parameter by its display name, 0..1\n"
 		"  --alpha           keep the alpha channel instead of compositing on black\n"
 		"  --flat V          render a uniform field at level V instead of the test card\n"
@@ -521,6 +526,8 @@ int main( int argc, char** argv )
 	int width = 1280;
 	int height = 720;
 	int frames = 5;
+	double startTime = 0.0;
+	bool unwrappedClock = false;
 	bool keepAlpha = false;
 	bool listOnly = false;
 	bool glitchOnly = false;
@@ -547,6 +554,10 @@ int main( int argc, char** argv )
 			height = std::atoi( next().c_str() );
 		else if( arg == "--frames" )
 			frames = std::atoi( next().c_str() );
+		else if( arg == "--time" )
+			startTime = std::strtod( next().c_str(), nullptr );
+		else if( arg == "--unwrapped-clock" )
+			unwrappedClock = true;
 		else if( arg == "--alpha" )
 			keepAlpha = true;
 		else if( arg == "--measure" )
@@ -653,6 +664,8 @@ int main( int argc, char** argv )
 		}
 		plugin.SetFloatParameter( static_cast< unsigned int >( index ), override.second );
 	}
+	if( unwrappedClock )
+		plugin.SetNegativeForTest( NESolume::Negative::UnwrappedClock );
 
 	CGLContextObj context = createContext();
 	if( context == nullptr )
@@ -820,7 +833,7 @@ int main( int argc, char** argv )
 	for( int frame = 0; frame < frames; ++frame )
 	{
 		plugin.SetClockScaleForTest( 1.0 );//seconds, said out loud rather than inferred
-		plugin.SetTime( static_cast< double >( frame ) / 60.0 );
+		plugin.SetTime( startTime + static_cast< double >( frame ) / 60.0 );
 		glBindFramebuffer( GL_FRAMEBUFFER, outputFBO );
 		glViewport( 0, 0, width, height );
 		glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );

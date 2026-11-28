@@ -4,6 +4,7 @@
 //this one out (SDK b1afaf9), so it has to be reached for by hand.
 #include <ffglex/FFGLScopedFBOBinding.h>
 
+#include "ArenaPresets.h"
 #include "Consoles.h"
 #include "Diag.h"
 #include "Shaders.h"
@@ -165,6 +166,10 @@ NESolume::NESolume() :
 	FFGLLog::LogToHost( "Created NESolume effect" );
 
 	diag::init();
+
+	// Resolume's own preset menu, written before Arena reads the folder: the
+	// SDK builds a prototype instance when the plugin loads, and that is this.
+	stoatworks::arena_presets::installBundled( &diag::info );
 }
 
 /// Frames that must agree before the host's clock unit is settled.
@@ -224,7 +229,8 @@ float NESolume::elapsedSeconds()
 				clockScale = millisVotes > secondsVotes ? 0.001 : 1.0;
 				diag::info( std::string( "host clock is " )
 				            + ( clockScale == 0.001 ? "milliseconds" : "seconds" )
-				            + ", scale=" + std::to_string( clockScale ) );
+				            + ", scale=" + std::to_string( clockScale )
+				            + ", raw=" + std::to_string( raw ) );
 			}
 		}
 	}
@@ -245,15 +251,15 @@ void NESolume::SetClockScaleForTest( double scale )
 }
 
 //---------------------------------------------------------------------------
-float NESolume::GlitchTick( float seconds )
+double NESolume::GlitchTick( double seconds )
 {
-	const float rateHz = params[ PT_GLITCH_RATE ] * 18.0f;
+	const double rateHz = static_cast< double >( params[ PT_GLITCH_RATE ] ) * 18.0;
 
 	// First frame: leave the anchor at time zero, tick zero. That makes this
 	// exactly the old `floor( time * rateHz )` for as long as nobody touches
 	// Rate, which is what keeps tools/sweep.py and every rendered-frame
 	// comparison measuring the same thing they measured before.
-	if( tickAnchorRate < 0.0f )
+	if( tickAnchorRate < 0.0 )
 	{
 		tickAnchorRate = rateHz;
 	}
@@ -273,7 +279,7 @@ float NESolume::GlitchTick( float seconds )
 
 float NESolume::GlitchTickForTest( float seconds )
 {
-	return GlitchTick( seconds );
+	return static_cast< float >( GlitchTick( seconds ) );
 }
 
 double NESolume::ClockScaleForTest() const
@@ -393,14 +399,17 @@ FFResult NESolume::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 		return FF_FAIL;
 	}
 
-	const float time = elapsedSeconds();
+	elapsedSeconds();
+	const double now = lastElapsed;//in double: Resolume's clock is too big for a float
 
 	//The glitch clock. Events hold for one tick and re-roll on the next, so
 	//Rate is how often the machine's luck changes. At zero the tick never
 	//advances and a glitched frame is a still — exactly what a crashed machine
 	//does. NOT `floor( time * rateHz )`: see NESolume.h for why that re-rolls
 	//everything the instant Rate is touched.
-	const float glitchKey = GlitchTick( time );
+	const double tick     = GlitchTick( now );
+	const bool unwrapped  = negative == Negative::UnwrappedClock;
+	const float glitchKey = unwrapped ? static_cast< float >( tick ) : ShaderKey( tick );
 
 	//------------------------------------------------------------------
 	// 1. Down onto the console's raster, box-filtered.
@@ -600,7 +609,7 @@ FFResult NESolume::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 		displayShader.Set( "LineGlitch", params[ PT_LINE_GLITCH ] );
 		displayShader.Set( "BlockGlitch", params[ PT_BLOCK_GLITCH ] );
 		displayShader.Set( "GlitchKey", glitchKey );
-		displayShader.Set( "Time", time );
+		displayShader.Set( "Time", unwrapped ? static_cast< float >( now ) : ShaderTime( now ) );
 
 		displayShader.Set( "Grid", params[ PT_GRID ] );
 		displayShader.Set( "Mix", params[ PT_MIX ] );

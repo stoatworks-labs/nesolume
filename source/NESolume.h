@@ -3,6 +3,7 @@
 #include <FFGLSDK.h>
 
 #include <chrono>
+#include <cmath>
 #include <vector>
 
 #include "Amiga.h"
@@ -142,6 +143,7 @@ public:
 		RoundedHalfBrite,///< EHB twins rounded up, not shifted: --ehb must fail
 		EightBitPalette,///< registers not snapped to 12 bits: --palette must fail
 		FrozenField,    ///< the field never advances: --lace must fail
+		UnwrappedClock, ///< the shaders get the raw key and time: tools/late_clock.py must fail
 	};
 	void SetNegativeForTest( Negative n ) { negative = n; }
 
@@ -196,12 +198,43 @@ private:
 	// bottom of the control wants. A composition that has never had the control
 	// touched still starts at tick zero, so a cold load is as reproducible as it
 	// ever was.
+	//
+	// Counted in double: Resolume's clock is not small (Arena 7.29 on macOS
+	// sent 88,113 s a minute after launch), and a float tick stops being a whole
+	// number past 2^24. What the SHADERS get is wrapped -- see ShaderKey.
 	//---------------------------------------------------------------------
-	float GlitchTick( float seconds );
+	double GlitchTick( double seconds );
 
-	float tickAnchor     = 0.0f;///< tick count already reached at `tickAnchorTime`
-	float tickAnchorTime = 0.0f;///< the clock reading that count belongs to
-	float tickAnchorRate = -1.0f;///< rate in force since then; < 0 until the first frame
+	double tickAnchor     = 0.0;///< tick count already reached at `tickAnchorTime`
+	double tickAnchorTime = 0.0;///< the clock reading that count belongs to
+	double tickAnchorRate = -1.0;///< rate in force since then; < 0 until the first frame
+
+public:
+	//---------------------------------------------------------------------
+	// What the shaders are handed, wrapped.
+	//
+	// Every glitch is chosen by `fract( sin( dot( p, k ) ) * 43758.5 )` with the
+	// glitch key in p, and the wave is `sin( ... + Time * 2.1 )`. sin() of a big
+	// argument is where GPUs give up. On Apple's, at Arena's clock, any Garbage
+	// at all turned every cell into garbage and then into palette entry 0 -- a
+	// black frame -- and Shake, Block, Line and Wave did nothing. The harness
+	// starts its clock at zero and never saw it; `tools/late_clock.py` runs it at
+	// Arena's clock and at ten days.
+	//
+	// So both are wrapped before they go to the GPU, on boundaries that leave
+	// every value below them as it was: 1024 ticks for the key (its pattern
+	// repeats after that, which at the fastest Rate is once a minute), and a
+	// whole number of the wave's periods for its time. Every rendered-frame
+	// comparison, which runs at small times, is unchanged to the byte.
+	//---------------------------------------------------------------------
+	static constexpr double kKeyWrap  = 1024.0;
+	static constexpr double kWaveRate = 2.1;//radians a second, as in the display shader
+	static constexpr double kWaveWrap = 1000.0 * 6.283185307179586 / kWaveRate;
+	static double Wrapped( double value, double period ) { return value - period * std::floor( value / period ); }
+	static float ShaderKey( double tick ) { return static_cast< float >( Wrapped( tick, kKeyWrap ) ); }
+	static float ShaderTime( double seconds ) { return static_cast< float >( Wrapped( seconds, kWaveWrap ) ); }
+
+private:
 
 	double clockScale   = 0.0;///< 0 until decided; then 1.0 or 0.001
 	double lastRawTime  = -1.0;
