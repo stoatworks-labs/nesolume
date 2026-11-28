@@ -1,0 +1,223 @@
+{
+  "SW NESolume": {
+    "kind": "effect",
+    "uid": "NE01",
+    "keep": [
+      "Mix"
+    ],
+    "presets": [
+      {
+        "name": "Handheld",
+        "params": {
+          "Console": "Game Boy",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.55,
+          "Attribute Clash": 0.2,
+          "Pixel Grid": 0.55,
+          "Wave": 0.0,
+          "Shake": 0.0,
+          "Block Glitch": 0.0,
+          "Line Glitch": 0.0,
+          "Palette Glitch": 0.0,
+          "Garbage": 0.0,
+          "Glitch Rate": 0.3,
+          "Preset": "Handheld"
+        }
+      },
+      {
+        "name": "Front Room NES",
+        "params": {
+          "Console": "NES",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.3,
+          "Attribute Clash": 0.7,
+          "Pixel Grid": 0.0,
+          "Wave": 0.0,
+          "Shake": 0.0,
+          "Block Glitch": 0.0,
+          "Line Glitch": 0.0,
+          "Palette Glitch": 0.0,
+          "Garbage": 0.0,
+          "Glitch Rate": 0.3,
+          "Preset": "Front Room NES"
+        }
+      },
+      {
+        "name": "Attribute Clash",
+        "params": {
+          "Console": "ZX Spectrum",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.5,
+          "Attribute Clash": 1.0,
+          "Pixel Grid": 0.0,
+          "Wave": 0.0,
+          "Shake": 0.0,
+          "Block Glitch": 0.0,
+          "Line Glitch": 0.0,
+          "Palette Glitch": 0.0,
+          "Garbage": 0.0,
+          "Glitch Rate": 0.3,
+          "Preset": "Attribute Clash"
+        }
+      },
+      {
+        "name": "Bedroom Micro",
+        "params": {
+          "Console": "Commodore 64",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.55,
+          "Attribute Clash": 0.6,
+          "Pixel Grid": 0.15,
+          "Wave": 0.0,
+          "Shake": 0.0,
+          "Block Glitch": 0.0,
+          "Line Glitch": 0.0,
+          "Palette Glitch": 0.0,
+          "Garbage": 0.0,
+          "Glitch Rate": 0.3,
+          "Preset": "Bedroom Micro"
+        }
+      },
+      {
+        "name": "16-bit Console",
+        "params": {
+          "Console": "Mega Drive",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.45,
+          "Attribute Clash": 0.25,
+          "Pixel Grid": 0.0,
+          "Wave": 0.0,
+          "Shake": 0.0,
+          "Block Glitch": 0.0,
+          "Line Glitch": 0.0,
+          "Palette Glitch": 0.0,
+          "Garbage": 0.0,
+          "Glitch Rate": 0.3,
+          "Preset": "16-bit Console"
+        }
+      },
+      {
+        "name": "Dirty Cartridge",
+        "params": {
+          "Console": "NES",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.35,
+          "Attribute Clash": 0.7,
+          "Pixel Grid": 0.0,
+          "Wave": 0.0,
+          "Shake": 0.1,
+          "Block Glitch": 0.45,
+          "Line Glitch": 0.2,
+          "Palette Glitch": 0.35,
+          "Garbage": 0.3,
+          "Glitch Rate": 0.35,
+          "Preset": "Dirty Cartridge"
+        }
+      },
+      {
+        "name": "Corrupted VRAM",
+        "params": {
+          "Console": "Mega Drive",
+          "Pixel Size": 0.5,
+          "Colour Depth": 0.4,
+          "Dither": 0.45,
+          "Attribute Clash": 0.3,
+          "Pixel Grid": 0.0,
+          "Wave": 0.1,
+          "Shake": 0.2,
+          "Block Glitch": 0.7,
+          "Line Glitch": 0.5,
+          "Palette Glitch": 0.6,
+          "Garbage": 0.5,
+          "Glitch Rate": 0.55,
+          "Preset": "Corrupted VRAM"
+        }
+      },
+      {
+        "name": "Kill Screen",
+        "params": {
+          "Console": "NES",
+          "Pixel Size": 0.55,
+          "Colour Depth": 0.4,
+          "Dither": 0.3,
+          "Attribute Clash": 0.8,
+          "Pixel Grid": 0.0,
+          "Wave": 0.35,
+          "Shake": 0.5,
+          "Block Glitch": 0.6,
+          "Line Glitch": 0.8,
+          "Palette Glitch": 0.5,
+          "Garbage": 0.6,
+          "Glitch Rate": 0.75,
+          "Preset": "Kill Screen"
+        }
+      },
+      {
+        "name": "Amiga Workbench",
+        "params": {
+          "Console": "Amiga",
+          "Pixel Size": 0.5,
+          "Dither": 0.35,
+          "Attribute Clash": 0.0,
+          "Amiga Mode": "OCS 32 Colours",
+          "Screen Mode": "PAL Low Res",
+          "Interlace": false,
+          "Flicker Fixer": false,
+          "Amiga Palette": "Per Frame"
+        }
+      },
+      {
+        "name": "HAM6 Fringes",
+        "params": {
+          "Console": "Amiga",
+          "Pixel Size": 0.5,
+          "Dither": 0.35,
+          "Attribute Clash": 0.0,
+          "Amiga Mode": "HAM6",
+          "Screen Mode": "PAL Low Res",
+          "Interlace": false,
+          "Flicker Fixer": false,
+          "Amiga Palette": "Fixed"
+        }
+      },
+      {
+        "name": "Interlace Flicker",
+        "params": {
+          "Console": "Amiga",
+          "Pixel Size": 0.5,
+          "Dither": 0.35,
+          "Attribute Clash": 0.0,
+          "Amiga Mode": "OCS 32 Colours",
+          "Screen Mode": "PAL High Res",
+          "Interlace": true,
+          "Flicker Fixer": false,
+          "Amiga Palette": "Per Frame"
+        }
+      },
+      {
+        "name": "Guru Meditation",
+        "params": {
+          "Console": "Amiga",
+          "Pixel Size": 0.5,
+          "Dither": 0.35,
+          "Attribute Clash": 0.0,
+          "Block Glitch": 0.45,
+          "Palette Glitch": 0.35,
+          "Garbage": 0.25,
+          "Glitch Rate": 0.0,
+          "Amiga Mode": "OCS 32 Colours",
+          "Screen Mode": "PAL Low Res",
+          "Interlace": false,
+          "Flicker Fixer": false,
+          "Amiga Palette": "Per Frame"
+        }
+      }
+    ]
+  }
+}

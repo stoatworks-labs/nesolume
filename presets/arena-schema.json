@@ -1,0 +1,221 @@
+{
+  "SW NESolume": {
+    "uid": "NE01",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "drywet": true
+      },
+      {
+        "name": "Console",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Game Boy",
+          "NES",
+          "ZX Spectrum",
+          "Commodore 64",
+          "Master System",
+          "Mega Drive",
+          "SNES",
+          "PlayStation",
+          "Amiga"
+        ],
+        "default": "NES",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0
+        ],
+        "default_value": 2.0
+      },
+      {
+        "name": "Pixel Size",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Colour Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Dither",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3499999940395355
+      },
+      {
+        "name": "Attribute Clash",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Pixel Grid",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Wave",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Shake",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Block Glitch",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Line Glitch",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Palette Glitch",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Garbage",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Glitch Rate",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Mix",
+        "type": "kept"
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Handheld",
+          "Front Room NES",
+          "Attribute Clash",
+          "Bedroom Micro",
+          "16-bit Console",
+          "Dirty Cartridge",
+          "Corrupted VRAM",
+          "Kill Screen"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Amiga Mode",
+        "type": "choice",
+        "options": [
+          "OCS 32 Colours",
+          "Extra Half-Brite",
+          "HAM6"
+        ],
+        "default": "HAM6",
+        "values": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "default_value": 2.0
+      },
+      {
+        "name": "Screen Mode",
+        "type": "choice",
+        "options": [
+          "PAL Low Res",
+          "NTSC Low Res",
+          "PAL High Res",
+          "NTSC High Res"
+        ],
+        "default": "PAL Low Res",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Interlace",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "Flicker Fixer",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "Amiga Palette",
+        "type": "choice",
+        "options": [
+          "Per Frame",
+          "Fixed"
+        ],
+        "default": "Per Frame",
+        "values": [
+          0.0,
+          1.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Amiga Workbench",
+    "params": { "Console": "Amiga", "Pixel Size": 0.5, "Dither": 0.35, "Attribute Clash": 0.0,
+                "Amiga Mode": "OCS 32 Colours", "Screen Mode": "PAL Low Res",
+                "Interlace": false, "Flicker Fixer": false, "Amiga Palette": "Per Frame" }
+  },
+  {
+    "name": "HAM6 Fringes",
+    "params": { "Console": "Amiga", "Pixel Size": 0.5, "Dither": 0.35, "Attribute Clash": 0.0,
+                "Amiga Mode": "HAM6", "Screen Mode": "PAL Low Res",
+                "Interlace": false, "Flicker Fixer": false, "Amiga Palette": "Fixed" }
+  },
+  {
+    "name": "Interlace Flicker",
+    "params": { "Console": "Amiga", "Pixel Size": 0.5, "Dither": 0.35, "Attribute Clash": 0.0,
+                "Amiga Mode": "OCS 32 Colours", "Screen Mode": "PAL High Res",
+                "Interlace": true, "Flicker Fixer": false, "Amiga Palette": "Per Frame" }
+  },
+  {
+    "name": "Guru Meditation",
+    "params": { "Console": "Amiga", "Pixel Size": 0.5, "Dither": 0.35, "Attribute Clash": 0.0,
+                "Block Glitch": 0.45, "Palette Glitch": 0.35, "Garbage": 0.25, "Glitch Rate": 0.0,
+                "Amiga Mode": "OCS 32 Colours", "Screen Mode": "PAL Low Res",
+                "Interlace": false, "Flicker Fixer": false, "Amiga Palette": "Per Frame" }
+  }
+]

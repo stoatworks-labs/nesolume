@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Handheld" uniqueId="NE01" className="SW NESolume">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW NESolume" type="DryWetEffect" uniqueTypeId="NE01" uniqueId="5256047466857" baseType="DryWetEffect">
+    <Params name="Params">
+      <ParamRange name="Opacity" T="DOUBLE" default="1" value="1">
+        <PhaseSourceStatic name="PhaseSourceStatic"/>
+      </ParamRange>
+    </Params>
+    <RenderPass name="SW NESolume" type="FFGLEffect" uniqueTypeId="NE01" uniqueId="3483764264566" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamChoice name="Console" T="FLOAT" default="2" value="1" storeChoices="0"/>
+        <ParamRange name="Pixel Size" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Colour Depth" T="DOUBLE" default="0.4000000059604645" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Dither" T="DOUBLE" default="0.3499999940395355" value="0.55">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Attribute Clash" T="DOUBLE" default="0.5" value="0.2">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Pixel Grid" T="DOUBLE" default="0" value="0.55">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Wave" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Shake" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Block Glitch" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Line Glitch" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Palette Glitch" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Garbage" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Glitch Rate" T="DOUBLE" default="0.30000001192092896" value="0.3">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="1" storeChoices="0"/>
+        <ParamChoice name="Amiga Mode" T="FLOAT" default="2" value="2" storeChoices="0"/>
+        <ParamChoice name="Screen Mode" T="FLOAT" default="0" value="0" storeChoices="0"/>
+        <Param name="Interlace" T="BOOL" default="0" value="0"/>
+        <Param name="Flicker Fixer" T="BOOL" default="0" value="0"/>
+        <ParamChoice name="Amiga Palette" T="FLOAT" default="0" value="0" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="NE01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

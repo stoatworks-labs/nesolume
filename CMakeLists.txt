@@ -77,6 +77,8 @@ add_library(nesolume_core OBJECT
     source/shaders/Display.cpp
     source/NESolume.h
     source/NESolume.cpp
+    source/ArenaPresets.h
+    source/ArenaPresets.cpp
 )
 
 target_include_directories(nesolume_core PUBLIC source)
@@ -95,6 +97,11 @@ else()
 endif()
 target_compile_definitions(nesolume_core PUBLIC NESOLUME_VERSION="${PROJECT_VERSION}")
 set_target_properties(nesolume_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Arena-native presets: presets/arena/ is compiled in, and the plugin writes it
+# into Resolume's Presets folder on first load. See source/ArenaPresets.h.
+include(cmake/ArenaPresets.cmake)
+arena_presets_embed(nesolume_core "${CMAKE_CURRENT_SOURCE_DIR}/presets/arena" NE01)
 
 # On Windows/Linux the SDK headers we include pull in <GL/glew.h>. The SDK links
 # GLEW privately, so consumers need it too for the include path (and for the
