@@ -75,3 +75,17 @@ search. First Arena gate for nesolume: 9/9, all 21 controls live. The traps
 (squared error makes a big HAM edge take five pixels, not three; v1.0.7's
 harness ignoring NETEST_RENDERER; the software renderer disagreeing with
 itself; fused multiply-adds on arm64) are in AGENTS.md section 5c.
+
+**2026-11-28 — v1.1.2, Arena presets, and the clock.** First time in Resolume
+on macOS (Arena 7.29, by REST). Twelve presets in Resolume's own menu: the
+eight factory looks plus Amiga Workbench, HAM6 Fringes, Interlace Flicker and
+Guru Meditation; all twelve recall exactly. Their first contact sheet showed
+Dirty Cartridge, Corrupted VRAM and Kill Screen as black frames, and Shake,
+Block, Line and Wave dead: Arena's clock was at 88,113 s a minute after launch
+(raw `SetTime` logged now), and the glitch key it makes (~475k ticks) breaks
+the shaders' sin() hash in float. Key and wave time are now wrapped on the CPU
+in double (`ShaderKey`, `ShaderTime`); byte-identical at t = 0; checked by
+`tools/late_clock.py` with a negative build. Any fleet plugin that feeds a
+GLSL sin() hash from Resolume's clock has the same bug. The trap is at the
+top of AGENTS.md section 4.
+

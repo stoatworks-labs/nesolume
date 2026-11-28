@@ -89,6 +89,29 @@ Add `-DCMAKE_OSX_ARCHITECTURES=arm64` for a much faster dev build.
 
 ## 4. Traps
 
+### ☠️ Resolume's clock is huge: never hand it to a shader raw
+
+Arena 7.29 on macOS sent `SetTime` 88,113 s a minute after a fresh launch; its
+clock does not count from launch. Every glitch is chosen by a GLSL
+`fract( sin( dot( p, k ) ) * 43758.5 )` hash of the glitch key, and the key
+counts ticks of that clock (hundreds of thousands of them). At that size, in
+float, on Apple's GPU, the hash is garbage: up to v1.1.1 any Garbage at all
+made every cell garbage and then palette entry 0, a black frame, and Shake,
+Block, Line and Wave did nothing. Dirty Cartridge, Corrupted VRAM and Kill
+Screen were black in Arena. netest starts its clock at 0, so nothing offline
+saw it.
+
+Since v1.1.2 the key and the wave's time are computed in **double** on the CPU
+and wrapped there before they become uniforms: `NESolume::ShaderKey` (the
+tick modulo 1024) and `NESolume::ShaderTime` (seconds modulo a whole number
+of the wave's periods, so the wave doesn't jump at the wrap). At t = 0 both
+are the identity, so every old render is byte for byte unchanged.
+`tools/late_clock.py` renders each glitch control and the wave at 1 s, at
+88,113.55 s and at ten days; `--negative` builds the frame with
+`Negative::UnwrappedClock` (the raw values, as v1.1.1 had them) and must fail.
+Any new time-driven uniform goes through the same wrap, and gets a line in
+late_clock.py.
+
 ### The macOS one that will get you
 
 **`CMAKE_OSX_ARCHITECTURES` must be set before the first target is created.**
@@ -224,6 +247,7 @@ The three standing checks, all of which must pass before believing a change:
 ```bash
 python3 tools/verify.py   # every pixel legal for its console, corruption on
 python3 tools/sweep.py    # every control moves pixels
+python3 tools/late_clock.py   # the glitches and the wave at Resolume's clock
 # preset N must render byte-identically to its hand-set values:
 ./build/netest --out /tmp/a.png --set "Preset=8"
 ./build/netest --out /tmp/b.png --set "Console=2" ... # values from Presets.h
@@ -414,7 +438,14 @@ odd/even-line checks, NTSC); `--palette` still passed, as it should. Reverted.
 
 ## 6. What has never been checked
 
-- **It has never been loaded into Resolume on macOS.** On Windows, v1.1.0's DLL passed the fleet's Arena gate in Resolume Arena 7.27.1 on win-lab (Mesa llvmpipe, no GPU), 9 of 9: it loads, registers as SW NESolume / NE01, all 26 host controls match the constructor in name, order, type, range and default, it renders, all 21 valued controls move the picture (seven under a precondition, the Amiga's five among them), and Arena logged no shader or error line. That says nothing about speed or about a real GPU driver.
+- **In Resolume on macOS, only REST-driven checks.** v1.1.2 was loaded into
+  Arena 7.29 on an M4 Max (2026-11-28): the twelve Arena presets list and
+  recall exactly, and the glitch presets glitch. No show, no real footage,
+  no host-side timing. On Windows, Arena 7.27.1 on win-lab
+  (software rendering, 2026-11-28): the plugin-bench gate passed 9 of 9, all
+  21 measurable controls move the picture, and the twelve presets were written
+  on first launch and recall exactly. That says nothing about
+  speed or about a real GPU driver.
 - **Whether Resolume consumes `FF_EVENT_FLAG_VALUE`** — a preset changes the
   picture regardless, but stale sliders in the inspector are possible.
 - **The Windows build is compiled by CI and has never been run on a real
@@ -490,6 +521,27 @@ looks like "the effect does nothing" with no message anywhere. With four
 stages, knowing *which* one is most of the diagnosis; the GL
 vendor/renderer/version strings sit next to it because that is usually the
 rest of it.
+
+## Arena presets
+
+Resolume's own preset menu gets the eight factory looks and four Amiga ones,
+written into `Documents/Resolume Arena/Presets/Video Effects/SW NESolume/` by
+the plugin itself on first load (`source/ArenaPresets.{h,cpp}` and
+`cmake/ArenaPresets.cmake`, vendored from `stoatworks-backend/resolume-presets`:
+change them there and `sync.sh` them here, never here). The chain:
+
+- `source/Presets.h` → `tools/arena_presets_table.py` → `presets/arena.json`
+  (the eight; `--check` fails if they disagree). Mix is in `keep`: no preset
+  stores it.
+- `presets/arena-extra.json` is the four Amiga presets, by hand. Anything a
+  preset doesn't name gets the control's default, so they leave Preset on
+  Custom.
+- `arena_presets.py build .` turns both into `presets/arena/Video Effects/SW NESolume/*.xml`,
+  which CMake embeds. `build . --check` and the table's `--check` are both
+  in verify.sh.
+- In a running Arena, `arena_presets.py check .` proves every preset is
+  listed and recalls exactly, and `shots . --picture <png> --out <dir>`
+  makes a contact sheet. Use a scratch composition.
 
 ## Notes
 

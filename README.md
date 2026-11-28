@@ -6,10 +6,11 @@
 > every pixel lands in its console's palette even with corruption at full, every control
 > changes the picture, and presets match their hand-set values byte for byte. The Amiga, new
 > in v1.1.0, gets the same treatment, and every existing console still renders byte for byte
-> as it did in v1.0.7 (see [Status](#status)). On Windows, v1.1.0 passed the fleet's Arena
-> gate in Resolume Arena 7.27.1 (all 9 checks, every control moving the picture), but it has
-> **not been loaded into Resolume on macOS**. Check it in your own rig before trusting it in
-> a show.
+> as it did in v1.0.7 (see [Status](#status)). v1.1.2 is the first to have been loaded into
+> Resolume on macOS: Arena 7.29, driven by its REST API, where it turned up a bug the harness
+> couldn't see, because Resolume's clock is far bigger than the harness's. On Windows it
+> has been run in Arena 7.27.1 on a VM with software rendering: every control moved the picture
+> and the twelve presets recall exactly. Check it in your own rig before trusting it in a show.
 
 Retro console video hardware for [Resolume](https://resolume.com) Arena and
 Avenue, as an FFGL effect: the raster, the palette, the attribute cells, and
@@ -181,6 +182,30 @@ before colour choice, so a corrupted Amiga shows wrong registers, never an
 illegal colour. Attribute Clash does nothing, because the Amiga didn't have
 attribute cells.
 
+## Presets in Resolume's own menu
+
+Resolume's preset menu for the effect (the dropdown at the top of its panel)
+carries the same eight looks and four more on the Amiga, which the plugin's
+Preset control doesn't reach: **Amiga Workbench** (PAL low res, 32 registers
+chosen for the picture), **HAM6 Fringes** (HAM6 on the fixed greys),
+**Interlace Flicker** (PAL high res, laced: it flickers at 25 Hz on purpose)
+and **Guru Meditation** (a crashed Amiga, frozen). The eight set the Preset
+control to match, so the two dropdowns agree. None of them store Mix.
+
+There is nothing to install. The first time Arena or Avenue loads the plugin
+it writes them into `Documents/Resolume Arena/Presets/Video Effects/SW NESolume/`,
+before Resolume reads that folder, so they're there on the first launch.
+They're ordinary Resolume presets: the plugin only ever replaces one it wrote
+and you haven't changed, so an edited preset keeps your edit and a deleted one
+stays deleted. Delete the whole folder to get them all back, or set
+`STOATWORKS_ARENA_PRESETS=off` to stop the plugin writing anything.
+
+The preset XML is committed under `presets/arena/` and compiled into the
+plugin. Its source is `presets/arena.json` (the eight, generated from
+`source/Presets.h` by `tools/arena_presets_table.py`) and
+`presets/arena-extra.json` (the Amiga four), built by
+`stoatworks-backend/resolume-presets`.
+
 ## Try it in your browser
 
 **<https://nesolume-demo.stoatworks-labs.com>**
@@ -331,6 +356,25 @@ value` lines, linearly interpolated between keys.
 
 ## Status
 
+Verified in Resolume Arena 7.29 on macOS (an M4 Max), by its REST API:
+
+- **It loads, and all twelve presets are listed in Resolume's own menu and
+  recall exactly**: every value the preset stores reads back from the
+  effect as stored (`arena_presets.py check`).
+- **The glitches work on Resolume's clock.** Arena sent the plugin 88,113 s
+  a minute after a fresh launch: its clock doesn't count from launch. v1.1.1
+  handed the glitch key and the wave's time to the GPU as they were, and at
+  that size the shaders' sin() hash fell apart: any Garbage at all turned
+  the frame into palette entry 0, black, and Shake, Block, Line and Wave did
+  nothing. Dirty Cartridge, Corrupted VRAM and Kill Screen were black
+  frames. Both are now wrapped on the CPU, in double precision, before they
+  reach a shader, and those presets glitch in Arena as they do offline.
+  `tools/late_clock.py` renders each glitch control and the wave at 1 s, at
+  88,113.55 s and at ten days, and fails if any frame is flat or any control
+  moves the picture less than a fifth as much as it does at 1 s; given the
+  raw clock, as v1.1.1 had it, it fails. At t = 0 the fix renders byte for
+  byte as before.
+
 Verified through the offline harness on an M4 Max:
 
 - **Adding the Amiga changed nothing else.** `tools/compat.py` renders 71
@@ -392,7 +436,12 @@ Verified through the offline harness on an M4 Max:
 
 Not verified:
 
-- **Never loaded into Resolume on macOS.** On Windows, v1.1.0's DLL passed the fleet's Arena gate in Resolume Arena 7.27.1 on win-lab (Mesa llvmpipe, no GPU), 9 of 9: it loads, registers as SW NESolume / NE01, all 26 host controls match the constructor in name, order, type, range and default, it renders, all 21 valued controls move the picture (seven under a precondition, the Amiga's five among them), and Arena logged no shader or error line. That says nothing about speed or about a real GPU driver.
+- **In Resolume, only what's above has been run**: no show, no real
+  footage, no speed measured in the host. On Windows, Arena 7.27.1 on a VM with
+  software rendering passed the plugin-bench gate (9 checks, none failed: all
+  21 controls it can measure move the picture), and the twelve presets were
+  written on first launch and recall exactly. That says
+  nothing about speed or about a real GPU driver.
 - **The Amiga isn't in the OpenFX build.** Its HAM encoder and field clock
   are wired into the FFGL chain only; the OpenFX Console list stops at the
   PlayStation.
@@ -405,7 +454,7 @@ Not verified:
 - **The Windows build has never been run outside the Arena gate above.** It
   compiles: the tag-triggered release workflow builds the FFGL DLL and the
   OpenFX bundle on `windows-latest`, packages an NSIS installer, and every
-  release since v0.1.0 has shipped all three. Apart from v1.1.0's DLL in that
+  release since v0.1.0 has shipped all three. Apart from the DLL in that
   gate, nobody has loaded any of them into a Windows host.
 - **The universal macOS build has been built and `lipo`-verified, but never
   run on an Intel machine.**

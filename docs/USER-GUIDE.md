@@ -194,6 +194,37 @@ The **Preset** dropdown holds eight factory machines-in-states, from
 sliders, and touching any covered slider hands control back to Custom. Mix is
 never covered: how much of the effect goes into the programme is up to you.
 
+**Resolume's own preset menu** for the effect (the dropdown at the top of its
+panel) has the same eight and four more on the Amiga, which the Preset
+dropdown doesn't reach:
+
+| Preset | What it is |
+| --- | --- |
+| **Handheld** | A healthy Game Boy: four greens, the LCD grid up. |
+| **Front Room NES** | The NES at its native raster, attribute cells bleeding hue. |
+| **Attribute Clash** | The ZX Spectrum at full strictness: one hue per cell. |
+| **Bedroom Micro** | The Commodore 64, with a faint grid. |
+| **16-bit Console** | A healthy Mega Drive. |
+| **Dirty Cartridge** | The NES with a cartridge that wants blowing on: displaced tiles, garbage and a rotated palette here and there. |
+| **Corrupted VRAM** | The Mega Drive with its video memory going: tears, tiles and wrong palettes everywhere. |
+| **Kill Screen** | The NES at the end: everything at once, and changing fast. |
+| **Amiga Workbench** | A PAL low-res Amiga with 32 registers chosen for the picture. |
+| **HAM6 Fringes** | HAM6 on its fixed sixteen greys, where every colour has to be built and the fringes show most. |
+| **Interlace Flicker** | PAL high res, laced: thin lines flicker at 25 Hz. Read the note on flicker under [The Amiga](#the-amiga) before it goes on a big screen. |
+| **Guru Meditation** | A crashed Amiga: blocks, garbage tiles and wrong registers, frozen still (Glitch Rate 0). |
+
+The first eight also set the Preset dropdown, so the two agree; the Amiga four
+leave it on Custom. None of them store Mix. NESolume writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW NESolume/` (or the Avenue
+equivalent) the first time Resolume loads it, before Resolume reads that
+folder, so they're there on the first launch with nothing to install.
+
+They're ordinary Resolume presets. NESolume only ever replaces one it wrote
+and you haven't touched: edit one and your version stays, delete one and it
+stays gone. Delete the whole `SW NESolume` folder to get them all back. To
+stop NESolume writing anything there, set the environment variable
+`STOATWORKS_ARENA_PRESETS=off`.
+
 ## Performance
 
 The expensive work runs at the console raster regardless of composition
@@ -202,6 +233,17 @@ Chunkier pixels are cheaper still.
 
 The Amiga costs more, because it chooses its registers on the CPU every frame
 and HAM6 is encoded on the CPU: about 4 ms per frame for HAM6 on a PAL low-res screen (6 ms laced) and about 1 ms for the other Amiga modes, measured on a busy Apple M4 Max. HAM6 uses up to eight CPU threads.
+
+## If it looks wrong
+
+- **A glitch preset turns the picture black, and Shake, Wave and the glitches
+  do nothing (v1.1.1 and earlier).** Resolume's clock counts from long before
+  you opened it, and those versions handed it to the GPU as it was, which was
+  too big a number for the shaders' random choices. Any Garbage at all filled
+  the screen with palette entry 0. Update to v1.1.2 or later.
+- **No presets in Resolume's preset menu.** Resolume reads that folder at
+  startup: restart it once after installing. Check `STOATWORKS_ARENA_PRESETS`
+  isn't set to `off`.
 
 ## If the effect does nothing
 
